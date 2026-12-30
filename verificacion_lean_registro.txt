@@ -1,0 +1,20 @@
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
+0
+--- SALIDA Teorema266C2D0A.lean ---
+'MILO.CierreFamilia_5a_17_661.Bloque3.c2_d0_a' depends on axioms: [propext, Quot.sound]
+--- SALIDA Teorema266C2D0AVerificado.lean ---
+'MILO.Teorema266Verificado.motor1_normas_unitarias_y_semiperiodo_8_mod191_266' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema266Verificado.motor2_exclusion_64_clases_d0_y_puente_compatible191_266' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema266Verificado.motor3_correccion_deduplicacion_y_cardinal_72_266' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema266Verificado.motor4_no_trivialidad_y_contraste_d2_266' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema266Verificado.teorema_maestro_266' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+wsl: Failed to start the systemd user session for 'ojco870721'. See journalctl for more details.

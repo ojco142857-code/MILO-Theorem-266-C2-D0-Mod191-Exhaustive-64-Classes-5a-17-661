@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Exclusión exhaustiva de las 64 clases de la distribución $d = 0$ módulo $191$ en la familia $L = 5^a \cdot 17 \cdot 661$ ($c = 2$)}\\[6pt]
+{\large Teorema \#266 del Índice Maestro de MILO (\path{MILO.CierreFamilia_5a_17_661.Bloque3.c2_d0_a})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia — \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el estudio del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos en el nivel $N_3$ ($\omega(E) = 3$), el Código~\#1 de MILO aborda la familia infinita de centros $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). Dentro del sector $c = 2$, la proyección gaussiana módulo el primo inerte $191 \equiv 3 \pmod 4$ envía las fases de $5$, $17$ y $661$ sobre el círculo unitario de $\mathbb{F}_{191}[i]$ mediante $h_5 = (15, 106)$, $h_{17} = (179, 95)$ y $h_{661} = (48, 84)$, donde $h_5$ posee semiperíodo exacto $T = 8$ ($h_5^8 = -1$, $h_5^{16} = 1$). El Teorema~\#266 (\path{c2_d0_a}) certifica de manera exhaustiva que las $64/64$ clases periódicas $(a, k) \in \mathrm{Fin}\,8 \times \mathrm{Fin}\,8$ de la distribución $d = 0$ (máscara de soporte $(1, 2)$, correspondiente al soporte doble $\{5\}/\{17\}$, con $72$ patrones de compatibilidad geométrica) quedan excluidas sin excepción para todo exponente $a \ge 1$. La demostración y cuatro motores estructurales adicionales —incluyendo la corrección formal de la deduplicación \path{dedupList} y el contraste de no trivialidad con las tres clases supervivientes de $d = 2$— están certificados en Lean~4.36.0 + Mathlib (\path{0 sorry}, axiomas estándar) y verificados independientemente en Python/SymPy exacto.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados $3 \times 3$, nivel $N_3$, familia $5^a \cdot 17 \cdot 661$, círculo unitario en $\mathbb{F}_{191}[i]$, soporte doble, deduplicación formal, Lean~4, Mathlib.
+
+\section{Introducción y alcance del resultado}
+
+El problema abierto del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales a $3E$) cuenta con referencias clásicas y recientes en Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2024} y Auel--Singer~\cite{AuelSinger2025}. En el programa MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados, y el nivel $N_3$ ($\omega(E) = 3$) se ataca mediante familias paramétricas infinitas sin fuerza bruta sobre $L$.
+
+El Código~\#1 (\path{FORMAL_N3/Codigo01_MILO661_Bloque3_C2_Normas_Ensamblaje.lean}~\cite{MILOFormal266}) trata la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). En el sector $c = 2$, seis distribuciones de soporte doble $d \in \{0, 1, 2, 3, 4, 5\}$ gobiernan cómo se reparten los factores primos de $L$ entre los dos términos especiales de la configuración geométrica. El Teorema~\#266 cierra la primera y más extensa de ellas, $d = 0$, cuya máscara de soporte es $(1, 2)$ (soporte $\{5\}$ en la primera posición especial y $\{17\}$ en la segunda) con $72$ patrones geométricos en \path{patterns0}.
+
+\medskip
+\noindent\textbf{Teorema~\#266 de MILO (\path{MILO.CierreFamilia_5a_17_661.Bloque3.c2_d0_a}).}
+\emph{Para todo $a \in \mathrm{Fin}\,8$, el verificador de fila deduplicado sobre la distribución $d = 0$ satisface}
+\[
+\mathrm{c2RowOK}\;0\;a.\mathrm{val} = \mathrm{true}.
+\]
+\emph{En conjunción con el puente de deduplicación \path{compatible191Fast_eq} (Motor~2), se deduce incondicionalmente que para todos $a, k \in \mathrm{Fin}\,8$:}
+\[
+\mathrm{compatible191}\;0\;a.\mathrm{val}\;k.\mathrm{val} = \mathrm{false},
+\]
+\emph{excluyendo la distribución $d = 0$ del sector $c = 2$ para toda la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$).}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#266 cierra de forma incondicional las $64/64$ clases de la distribución $d = 0$ del sector $c = 2$ módulo $191$ para todo exponente $a \ge 1$ en la familia $L = 5^a \cdot 17 \cdot 661$. No cierra por sí solo las distribuciones $d = 1, \dots, 5$ (ni las tres clases supervivientes $(0, 0), (0, 1), (0, 7)$ de $d = 2$ cerradas en etapas posteriores del Código~\#1), ni las demás familias de $N_3$, ni el ensamblaje global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Reducción gaussiana módulo $191$ y semiperíodo $T = 8$}
+
+Como $191 \equiv 3 \pmod 4$, el primo $191$ es inerte en $\mathbb{Z}[i]$ y el cociente $\mathbb{F}_{191}[i] = (\mathbb{Z}/191\mathbb{Z})[i]$ es un cuerpo finito de $191^2$ elementos cuyo círculo unitario $C_{191} = \{(x, y) \in \mathbb{F}_{191}^2 : x^2 + y^2 = 1\}$ es un grupo cíclico de orden $191 + 1 = 192 = 2^6 \cdot 3$.
+
+Las fases normalizadas asociadas a los tres primos de la familia $L = 5^a \cdot 17 \cdot 661$ son:
+\[
+h_5 = (15, 106), \qquad h_{17} = (179, 95), \qquad h_{661} = (48, 84) \in \mathbb{F}_{191}[i].
+\]
+El Motor~1 certifica en Lean~4.36.0 que las tres fases yacen exactamente sobre $C_{191}$:
+\begin{align*}
+15^2 + 106^2 &= 225 + 11\,236 = 11\,461 = 60 \cdot 191 + 1 \equiv 1 \pmod{191}, \\
+179^2 + 95^2 &= 32\,041 + 9\,025 = 41\,066 = 215 \cdot 191 + 1 \equiv 1 \pmod{191}, \\
+48^2 + 84^2 &= 2\,304 + 7\,056 = 9\,360 = 49 \cdot 191 + 1 \equiv 1 \pmod{191}.
+\end{align*}
+Además, las potencias sucesivas de $h_5$ satisfacen $h_5^4 = (0, 190) = -i$, $h_5^8 = (190, 0) = -1$ y $h_5^{16} = (1, 0) = 1$ en $\mathbb{F}_{191}[i]$. Puesto que las partes imaginarias con signo $\mathrm{signedIm}(z) = \{z_2, -z_2\}$ son invariantes bajo multiplicación por $-1$, el exponente $a$ de $5^a$ y el desplazamiento $k$ solo importan módulo el semiperíodo exacto $T = 8$. Así, toda la familia infinita $a \ge 1$ colapsa sin pérdida de generalidad a la cuadrícula finita $(a, k) \in \mathrm{Fin}\,8 \times \mathrm{Fin}\,8$ de $64$ clases exactas.
+
+\section{Geometría de la distribución $d = 0$, aceleración por deduplicación y contraste con $d = 2$}
+
+Para cada par $(a, k) \in \mathrm{Fin}\,8 \times \mathrm{Fin}\,8$, el algoritmo construye una lista de seis conjuntos de partes imaginarias con signo en $\mathbb{Z}/191\mathbb{Z}$:
+\begin{itemize}
+\item Las cuatro posiciones coprimas $\mathrm{copVals}(h_5, h_{17}, h_{661}, a)$ obtenidas al recorrer las orientaciones $e, f \in \{\mathrm{false}, \mathrm{true}\}$ de $h_{17}$ y $h_{661}$.
+\item Las dos posiciones especiales $\mathrm{specialVals}(h_5, h_{17}, h_{661}, 8, a, k, S_j)$ para la máscara $S = (S_1, S_2) = (1, 2)$ de $d = 0$: en $S_1 = 1$ (binario \path{001}) el exponente de $h_5$ se desplaza a $(a + 8 - k) \bmod 8$ mientras $h_{17}$ y $h_{661}$ conservan exponente $1$; en $S_2 = 2$ (binario \path{010}) el exponente de $h_5$ permanece en $a$, el de $h_{17}$ cae a $0$ y el de $h_{661}$ permanece en $1$.
+\end{itemize}
+El predicado \path{geomOK} comprueba si existe algún patrón $(i, j, \ell_1, \ell_2) \in \mathrm{patterns0}$ (de los $72$ patrones válidos de $d = 0$) y elementos $x \in V_i$, $y \in V_j$ tales que $y - x \in V_{\ell_1}$ y $y + x \in V_{\ell_2}$ en $\mathbb{Z}/191\mathbb{Z}$.
+
+En lugar de evaluar \path{geomOK} sobre listas con elementos repetidos (lo que multiplica el coste combinatorio), el Bloque~3 introduce \path{dedupList} y demuestra formalmente (Motor~3) que para toda lista de listas $V$ y toda lista de patrones $P$,
+\[
+\mathrm{geomOK}(V.\mathrm{map}\;\mathrm{dedupList},\; P) = \mathrm{geomOK}(V,\; P).
+\]
+De esta forma, \path{c2_d0_a} descompone las $64$ clases en ocho teoremas de fila \path{c2_d0_0} a \path{c2_d0_7} (cada uno evaluando los ocho valores $k \in \{0, \dots, 7\}$) y el Motor~2 transfiere el resultado al predicado original \path{compatible191} sin pérdida alguna. La Tabla~1 contrasta el cierre total de $d = 0$ con la distribución $d = 2$ (certificado en el Motor~4), probando que el filtro es altamente discriminante y no trivialmente nulo.
+
+\begin{center}
+\tablacaption{Tabla 1: Contraste estructural entre las distribuciones $d = 0$ y $d = 2$ módulo $191$.}
+{\small
+\begin{tabular}{cccccc}
+\hline
+Dist. $d$ & Máscara & Patrones & Clases & Superv. & Testigos $(a, k)$ \\
+\hline
+$d = 0$ (\path{c2_d0_a}) & $(1, 2)$ & $72$ & $64$ & $0 / 64$ & Ninguno \\
+$d = 2$ (Motor~4) & $(1, 6)$ & $24$ & $64$ & $3 / 64$ & $(0, 0),\; (0, 1),\; (0, 7)$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Estructura combinatoria de los $72$ patrones y papel en el Código \#1}
+
+El conjunto \path{patterns0} tiene cardinal exacto $72$ por una razón combinatoria precisa. En el sector $c = 2$, la lista $V$ contiene cuatro ranuras coprimas $\{0, 1, 2, 3\}$ y dos ranuras especiales $\{4, 5\}$ asociadas a la máscara $(S_1, S_2) = (1, 2)$. Para formar una cuádrupla geométrica $(m, n, d, s)$ donde los dos factores especiales ocupen posiciones compatibles con el soporte $\{5\}/\{17\}$, se elige primero un par ordenado no degenerado de dos ranuras coprimas $\{u, v\} \subset \{0, 1, 2, 3\}$ —existen $\binom{4}{2} = 6$ parejas no ordenadas: $(0,1)$, $(0,2)$, $(0,3)$, $(1,2)$, $(1,3)$ y $(2,3)$— y, para cada pareja $\{u, v\}$, existen exactamente $12$ asignaciones admisibles de $\{u, v, 4, 5\}$ a los cuatro roles $(m, n, d, s)$: cuatro con $4$ en el segundo rol y $5$ en $\{d, s\}$, cuatro con $4$ en el primer rol y $5$ en $\{d, s\}$, y cuatro con $\{4, 5\}$ en los dos primeros roles y $\{u, v\}$ en $\{d, s\}$. El producto $6 \times 12 = 72$ explica el cardinal exacto certificado en el Motor~3.
+
+En el ensamblaje global del Código~\#1 (\path{c2_table} y \path{exclusion_c1_c2_reduced}), el Teorema~\#266 cierra la rama más costosa de las seis distribuciones ($72$ patrones frente a $24$ en $d \in \{1, 2, 4\}$). La partición en ocho filas \path{c2_d0_0}--\path{c2_d0_7} junto con \path{dedupList} permite certificar en Lean~4.36.0 las $64 \times 72 = 4\,608$ comprobaciones de patrones sin recurrir a \path{native_decide} y conservando la validez universal para todo exponente entero $a \ge 1$.
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+El paquete autocontenido compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) en Lean~4.36.0 + Mathlib con \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, \path{0 sorry}, \path{0 sorryAx}, sin \path{native_decide} y únicamente sobre axiomas estándar.
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal en Lean 4.36.0 + Mathlib y axiomas certificados.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas (\path{#print axioms}) \\
+\hline
+\path{c2_d0_a} & Teorema~\#266: cierre de las $8$ filas ($64/64$ clases) de $d = 0$. & \path{propext}, \path{Quot.sound} \\
+\path{motor1_normas_unitarias_y_semiperiodo_8_mod191_266} & Motor~1: normas unitarias en $C_{191}$ y $h_5^4 = -i, h_5^8 = -1, h_5^{16} = 1$. & \path{propext}, \path{Quot.sound} \\
+\path{motor2_exclusion_64_clases_d0_y_puente_compatible191_266} & Motor~2: puente a \path{compatible191 0 a k = false} ($\forall a, k \in \mathrm{Fin}\,8$). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_correccion_deduplicacion_y_cardinal_72_266} & Motor~3: invarianza \path{geomOK_dedup}, $72$ patrones y máscara $(1, 2)$. & \path{propext}, \path{Quot.sound} \\
+\path{motor4_no_trivialidad_y_contraste_d2_266} & Motor~4: testigos $(0,0), (0,1), (0,7)$ en $d = 2$ vs $d = 0$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_maestro_266} & Conjunción certificada del Teorema~\#266 y sus 4 motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todos los valores de las potencias de $h_5$, las normas en $C_{191}$, la ausencia total de supervivientes en $d = 0$ ($0/64$) y los tres testigos exactos en $d = 2$ ($3/64$) fueron verificados independientemente en Python/SymPy exacto (\path{SYMPY_ALL_OK}).
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+
+\bibitem{Cain2019}
+J.~Cain, \emph{A survey of the magic square of squares problem}, prepublicación técnica, 2019.
+
+\bibitem{RomeYamagishi2024}
+N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares}, prepublicación arXiv, 2024.
+
+\bibitem{AuelSinger2025}
+A.~Auel y M.~Singer, \emph{Geometry of magic squares of squares}, prepublicación arXiv, 2025.
+
+\bibitem{MILOFormal266}
+G.~A.~Rojas Avilés (MILO), \path{FORMAL_N3/Codigo01_MILO661_Bloque3_C2_Normas_Ensamblaje.lean}, Código~\#1, líneas~19--195, 2026.
+
+\bibitem{MILODemo266}
+G.~A.~Rojas Avilés (MILO), \emph{Demostración completa del Teorema \#266 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_266.pdf}, Honda, Tolima, 2026.
+\end{thebibliography}
+
+\end{document}

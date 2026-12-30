@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostración completa del Teorema \#266 de MILO}\\[4pt]
+{\large Exclusión exhaustiva de las $64$ clases de $d = 0$ módulo $191$ en $L = 5^a \cdot 17 \cdot 661$ (\path{c2_d0_a})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia — \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducción y alcance del resultado}
+
+En el problema del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales a $3E$), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), el Código~\#1 estudia la familia infinita de centros $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). Dentro del sector $c = 2$, el filtro gaussiano módulo $191$ analiza seis distribuciones de soporte doble $d \in \{0, 1, 2, 3, 4, 5\}$ en $\mathbb{F}_{191}[i]$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema~\#266 y sus cuatro motores.}
+
+Sobre el anillo de enteros gaussianos módulo $191$, $G(\mathrm{ZMod}\,191) = (\mathrm{ZMod}\,191)^2$, con las fases unitarias $h_5 = (15, 106)$, $h_{17} = (179, 95)$ y $h_{661} = (48, 84)$, los $72$ patrones geométricos \path{patterns0} y la máscara de soporte $(1, 2)$ de $d = 0$:
+\begin{enumerate}
+\item \textbf{Teorema~\#266 (\path{c2_d0_a}):} para todo $a \in \mathrm{Fin}\,8$, $\mathrm{c2RowOK}\;0\;a.\mathrm{val} = \mathrm{true}$.
+\item \textbf{Motor~1 (\path{motor1_normas_unitarias_y_semiperiodo_8_mod191_266}):} $h_5, h_{17}, h_{661} \in C_{191}$, $h_5^4 = (0, -1)$, $h_5^8 = (-1, 0)$ y $h_5^{16} = (1, 0)$ en $\mathbb{F}_{191}[i]$.
+\item \textbf{Motor~2 (\path{motor2_exclusion_64_clases_d0_y_puente_compatible191_266}):} para todos $a, k \in \mathrm{Fin}\,8$, $\mathrm{compatible191}\;0\;a.\mathrm{val}\;k.\mathrm{val} = \mathrm{false}$.
+\item \textbf{Motor~3 (\path{motor3_correccion_deduplicacion_y_cardinal_72_266}):} invarianza exacta \path{geomOK (vs.map dedupList) pats = geomOK vs pats}, \path{patterns0.length = 72} y \path{supportMasks[0]? = some (1, 2)}.
+\item \textbf{Motor~4 (\path{motor4_no_trivialidad_y_contraste_d2_266}):} contraste de no trivialidad con $d = 2$ (máscara $(1, 6)$): los tres testigos $(0, 0), (0, 1), (0, 7)$ cumplen \path{compatible191Fast 2 a k = true}, mientras que en $d = 0$ cumplen \path{compatible191 0 a k = false}.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#266 cierra incondicionalmente la distribución $d = 0$ del sector $c = 2$ módulo $191$ para toda la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). No cierra por sí solo las distribuciones $d = 1, \dots, 5$, ni las tres clases supervivientes de $d = 2$, ni las demás familias de $N_3$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Aritmética del círculo unitario $C_{191}$ y semiperíodo $T = 8$ (Motor 1)}
+
+En el anillo conmutativo $G(R) = R \times R$ con multiplicación gaussiana $\mathrm{gm}((x_1, y_1), (x_2, y_2)) = (x_1 x_2 - y_1 y_2,\; x_1 y_2 + y_1 x_2)$, conjugación $\mathrm{gc}(x, y) = (x, -y)$ y potencias $\mathrm{gp}(z, n)$, el primo $191 \equiv 3 \pmod 4$ permanece inerte en $\mathbb{Z}[i]$. Verificamos exactamente que las tres fases pertenecen al círculo unitario $C_{191}$:
+\begin{align*}
+h_5 = (15, 106): &\quad 15^2 + 106^2 = 11\,461 = 60 \cdot 191 + 1 \equiv 1 \pmod{191}, \\
+h_{17} = (179, 95): &\quad 179^2 + 95^2 = 41\,066 = 215 \cdot 191 + 1 \equiv 1 \pmod{191}, \\
+h_{661} = (48, 84): &\quad 48^2 + 84^2 = 9\,360 = 49 \cdot 191 + 1 \equiv 1 \pmod{191}.
+\end{align*}
+Calculando sucesivamente las potencias de $h_5$ módulo $191$:
+\begin{align*}
+h_5^2 &= (15^2 - 106^2,\; 2 \cdot 15 \cdot 106) \bmod 191 = (-11\,011,\; 3\,180) \bmod 191 = (67, 124), \\
+h_5^4 &= (67^2 - 124^2,\; 2 \cdot 67 \cdot 124) \bmod 191 = (-10\,887,\; 16\,616) \bmod 191 = (0, 190) = (0, -1), \\
+h_5^8 &= (0^2 - (-1)^2,\; 0) = (-1, 0), \qquad h_5^{16} = ((-1)^2, 0) = (1, 0).
+\end{align*}
+Por tanto, $h_5$ tiene orden multiplicativo exacto $16$ en $C_{191}$ y semiperíodo $T = 8$: multiplicar cualquier fase $z$ por $h_5^8 = -1$ solo invierte el signo de su parte imaginaria, preservando el conjunto $\mathrm{signedIm}(z) = \{z_2, -z_2\}$. Así, todo exponente $a \ge 1$ se reduce exactamente a $a \bmod 8 \in \mathrm{Fin}\,8$, sin ninguna cota superior sobre $a$. La Tabla~1 registra el ciclo completo de potencias $h_5^a \bmod 191$ para $0 \le a \le 8$.
+
+\begin{center}
+\tablacaption{Tabla 1: Ciclo exacto de potencias $h_5^a \bmod 191$ sobre el círculo unitario $C_{191}$.}
+{\small
+\begin{tabular}{cccc}
+\hline
+Exponente $a$ & $h_5^a \bmod 191$ & $x^2 + y^2 \bmod 191$ & Observación \\
+\hline
+$0$ & $(1, 0)$ & $1$ & Elemento neutro \\
+$1$ & $(15, 106)$ & $1$ & Generador $h_5$ \\
+$2$ & $(67, 124)$ & $1$ & $h_5^2$ \\
+$3$ & $(85, 176)$ & $1$ & $h_5^3$ \\
+$4$ & $(0, 190)$ & $1$ & Unidad imaginaria $-i$ \\
+$5$ & $(106, 176)$ & $1$ & $-i h_5$ \\
+$6$ & $(124, 124)$ & $1$ & $-i h_5^2$ \\
+$7$ & $(176, 106)$ & $1$ & $-i h_5^3$ \\
+$8$ & $(190, 0)$ & $1$ & Semiperíodo $h_5^8 = -1$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 2: Corrección formal de la deduplicación \texttt{dedupList} (Motor 3)}
+
+El filtro geométrico \path{geomOK} evalúa sobre seis listas de partes imaginarias $V = [V_0, \dots, V_5]$ si existe un patrón $(i, j, \ell_1, \ell_2) \in \mathrm{patterns}(d)$ y un par $(x, y) \in V_i \times V_j$ tal que $y - x \in V_{\ell_1}$ y $y + x \in V_{\ell_2}$. En la distribución $d = 0$, la máscara $(S_1, S_2) = (1, 2)$ genera listas especiales con hasta $16$ entradas y duplicados frecuentes por simetría de signo y conjugación.
+
+Para acelerar la verificación sin alterar la semántica lógica, definimos recursivamente \path{dedupList}:
+\[
+\mathrm{dedupList}([]) = [], \qquad
+\mathrm{dedupList}(x :: xs) =
+\begin{cases}
+\mathrm{dedupList}(xs) & \text{si } x \in xs, \\
+x :: \mathrm{dedupList}(xs) & \text{si } x \notin xs.
+\end{cases}
+\]
+La demostración de invarianza consta de tres lemas inductivos encadenados:
+\begin{enumerate}
+\item \path{mem_dedupList}: por inducción estructural sobre $xs$, $x \in \mathrm{dedupList}(xs) \iff x \in xs$. En el caso $y \in ys$, si $x \in \mathrm{dedupList}(ys)$ entonces $x \in ys \subset y :: ys$; recíprocamente, si $x \in y :: ys$, entonces o bien $x = y \in ys$ o bien $x \in ys$, y en ambos casos $x \in \mathrm{dedupList}(ys)$ por hipótesis inductiva.
+\item \path{list_any_dedup}: para todo predicado booleano $p$, $(\mathrm{dedupList}(xs)).\mathrm{any}\;p = xs.\mathrm{any}\;p$, pues ambos lados equivalen a $\exists x \in xs,\; p(x) = \mathrm{true}$.
+\item \path{geomOK_dedup}: para todo índice $n \in \mathbb{N}$ se verifica
+\[
+\bigl((V.\mathrm{map}\;\mathrm{dedupList})[n]?\bigr).\mathrm{getD}\;[] = \mathrm{dedupList}\bigl((V[n]?).\mathrm{getD}\;[]\bigr).
+\]
+Reescribir con \path{list_any_dedup} en los cuatro cuantificadores existenciales (\path{ms.any}, \path{ns.any} y los dos \path{inList}) prueba la igualdad exacta $\mathrm{geomOK}(V.\mathrm{map}\;\mathrm{dedupList}, P) = \mathrm{geomOK}(V, P)$.
+\end{enumerate}
+En consecuencia, \path{compatible191Fast d a k = compatible191 d a k} vale idénticamente para todos $d, a, k \in \mathbb{N}$. Además, el Motor~3 certifica \path{patterns0.length = 72} (las $\binom{4}{2} = 6$ parejas de índices coprimos $\{u, v\} \subset \{0, 1, 2, 3\}$ multiplicadas por las $12$ asignaciones válidas de $\{u, v, 4, 5\}$ a los roles $(m, n, d, s)$) y la máscara exacta \path{supportMasks[0]? = some (1, 2)}.
+
+\section{Paso 3: Partición por filas de \texttt{c2\_d0\_a} y puente a las $64/64$ clases (Motor 2)}
+
+El predicado de fila \path{c2RowOK d a} verifica simultáneamente para los ocho valores $k \in \{0, 1, 2, 3, 4, 5, 6, 7\}$ la igualdad booleana \path{compatible191Fast d a k == allowed191 d a k}. En la distribución $d = 0$, como \path{allowed191 0 a k} exige $d = 2$, su valor es idénticamente \path{false} para todo $(a, k)$.
+
+El Teorema~\#266 (\path{c2_d0_a}) particiona el problema en los ocho lemas decidibles \path{c2_d0_0} a \path{c2_d0_7} (uno por cada fila $a \in \{0, \dots, 7\}$, con $8 \times 72 = 576$ comprobaciones de patrones por fila y $64 \times 72 = 4\,608$ en total), despachando todo $a \in \mathrm{Fin}\,8$ por análisis de casos finito.
+
+A partir de \path{c2_d0_a}, el Motor~2 demuestra en tres pasos la exclusión universal sobre el predicado original sin deduplicar:
+\begin{enumerate}
+\item Dados $a, k \in \mathrm{Fin}\,8$, aplicamos el lema \path{compatible191Fast_eq} para sustituir el predicado original \path{compatible191} por su versión deduplicada \path{compatible191Fast} en $(0, a.\mathrm{val}, k.\mathrm{val})$.
+\item De \path{c2_d0_a a} y de la pertenencia $k.\mathrm{val} \in \{0, \dots, 7\}$ (\path{mem_range8_266}), el lema \path{List.all_eq_true} extrae la igualdad booleana
+\[
+(\mathrm{compatible191Fast}\;0\;a.\mathrm{val}\;k.\mathrm{val} == \mathrm{allowed191}\;0\;a.\mathrm{val}\;k.\mathrm{val}) = \mathrm{true}.
+\]
+\item Por \path{beq_iff_eq} y evaluación definicional \path{allowed191 0 a.val k.val = false}, concluimos \path{compatible191 0 a.val k.val = false}.
+\end{enumerate}
+La Tabla~2 sintetiza el barrido exacto por fila de las $64/64$ clases de $d = 0$.
+
+\begin{center}
+\tablacaption{Tabla 2: Cierre exacto por fila $a \in \mathrm{Fin}\,8$ de la distribución $d = 0$ (máscara $(1, 2)$).}
+{\small
+\begin{tabular}{cccccc}
+\hline
+Fila $a \bmod 8$ & Lema Lean~4 & Valores $k \in \mathrm{Fin}\,8$ & Patrones/clase & Supervivientes & Estado \\
+\hline
+$0$ & \path{c2_d0_0} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$1$ & \path{c2_d0_1} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$2$ & \path{c2_d0_2} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$3$ & \path{c2_d0_3} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$4$ & \path{c2_d0_4} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$5$ & \path{c2_d0_5} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$6$ & \path{c2_d0_6} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+$7$ & \path{c2_d0_7} & $0, 1, 2, 3, 4, 5, 6, 7$ & $72$ & $0 / 8$ & Excluida \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 4: Contraste de no trivialidad con $d = 2$ (Motor 4)}
+
+Para certificar que el filtro \path{compatible191} no rechaza trivialmente todas las entradas, el Motor~4 evalúa la distribución $d = 2$ (máscara $(1, 6)$, soporte $\{5\}/\{17, 661\}$, $24$ patrones en \path{patterns2}) en las tres clases $(a, k) \in \{(0, 0), (0, 1), (0, 7)\}$, demostrando formalmente:
+\begin{align*}
+\mathrm{compatible191Fast}\;2\;0\;0 &= \mathrm{true}, \\
+\mathrm{compatible191Fast}\;2\;0\;1 &= \mathrm{true}, \\
+\mathrm{compatible191Fast}\;2\;0\;7 &= \mathrm{true},
+\end{align*}
+en contraste directo con $\mathrm{compatible191}\;0\;0\;0 = \mathrm{false}$, $\mathrm{compatible191}\;0\;0\;1 = \mathrm{false}$ y $\mathrm{compatible191}\;0\;0\;7 = \mathrm{false}$. Esto prueba que la obstrucción en $d = 0$ es una propiedad aritmética genuina de la máscara $(1, 2)$ y de las fases $(h_5, h_{17}, h_{661})$ en $\mathbb{F}_{191}[i]$.
+
+La diferencia estructural entre ambas distribuciones explica este contraste:
+\begin{itemize}
+\item En $d = 0$, la máscara $(S_1, S_2) = (1, 2)$ exige que la primera posición especial ($4$) cambie únicamente el exponente de $h_5$ a $(a + 8 - k) \bmod 8$, mientras la segunda posición especial ($5$) anula el exponente de $h_{17}$ ($e_{17} = 0$) conservando $h_5^a$ y $h_{661}$. Los $72$ patrones de \path{patterns0} recorren las $6$ parejas de ranuras coprimas $\{u, v\} \subset \{0, 1, 2, 3\}$ y, para cada pareja, las $12$ permutaciones válidas:
+\begin{align*}
+(u, 4, v, 5),\; (u, 4, 5, v),\; (v, 4, u, 5),\; (v, 4, 5, u), \\
+(4, u, v, 5),\; (4, u, 5, v),\; (4, v, u, 5),\; (4, v, 5, u), \\
+(4, 5, u, v),\; (4, 5, v, u),\; (5, 4, u, v),\; (5, 4, v, u).
+\end{align*}
+Pese a admitir $72$ patrones por clase (el triple que en $d = 2$), ninguna de las $64$ clases $(a, k)$ satisface simultáneamente $y - x \in V_{\ell_1}$ y $y + x \in V_{\ell_2}$ en $\mathbb{Z}/191\mathbb{Z}$.
+\item En $d = 2$, la máscara $(S_1, S_2) = (1, 6)$ anula simultáneamente los exponentes de $h_{17}$ y $h_{661}$ en la segunda posición especial ($S_2 = 6 = 2 + 4$), de modo que en $a = 0$ la ranura $5$ contiene $h_5^0 = (1, 0)$ (parte imaginaria $0$), permitiendo soluciones degeneradas $y \pm x \equiv y \pmod{191}$ exactamente en las tres clases $k \in \{0, 1, 7\}$ (cerradas posteriormente por las normas y el bloque libre de $5$ del Código~\#1).
+\end{itemize}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) en Lean~4.36.0 + Mathlib sin errores ni advertencias:
+\begin{enumerate}
+\item \path{Teorema266C2D0A.lean} (\path{EXIT_CODE_1 = 0}): extracto autocontenido de \path{c2_d0_a} desde \path{FORMAL_N3/Codigo01_MILO661_Bloque3_C2_Normas_Ensamblaje.lean} (L19--L195).
+\item \path{Teorema266C2D0AVerificado.lean} (\path{EXIT_CODE_2 = 0}): certifica los cuatro motores estructurales y \path{teorema_maestro_266}.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia de declaraciones certificadas en Lean 4.36.0 + Mathlib.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas \\
+\hline
+\path{c2_d0_a} & Teorema~\#266: cierre de las $8$ filas ($64/64$ clases) de $d = 0$. & \path{propext}, \path{Quot.sound} \\
+\path{motor1_normas_unitarias_y_semiperiodo_8_mod191_266} & Motor~1: normas en $C_{191}$ y semiperíodo $T = 8$. & \path{propext}, \path{Quot.sound} \\
+\path{motor2_exclusion_64_clases_d0_y_puente_compatible191_266} & Motor~2: \path{compatible191 0 a k = false} ($\forall a, k \in \mathrm{Fin}\,8$). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_correccion_deduplicacion_y_cardinal_72_266} & Motor~3: \path{geomOK_dedup}, $72$ patrones y máscara $(1, 2)$. & \path{propext}, \path{Quot.sound} \\
+\path{motor4_no_trivialidad_y_contraste_d2_266} & Motor~4: testigos $(0,0), (0,1), (0,7)$ en $d = 2$ vs $d = 0$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_maestro_266} & Conjunción certificada del Teorema~\#266 y sus 4 motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todas las declaraciones dependen exclusivamente de axiomas estándar, con \path{0 sorry}, \path{0 sorryAx} y sin \path{native_decide}. La verificación simbólica independiente en Python/SymPy confirmó las normas unitarias, el semiperíodo $8$, los $0/64$ supervivientes en $d = 0$ y los $3/64$ supervivientes en $d = 2$ (\path{SYMPY_ALL_OK}). Como alcance honesto, el Teorema~\#266 cierra incondicionalmente la distribución $d = 0$ módulo $191$ para $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$), sin cerrar por sí solo las distribuciones $d = 1, \dots, 5$, el cierre global de $N_3$ ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}
